@@ -1,74 +1,9 @@
-# import streamlit as st
-# import pandas as pd
-#
-# st.set_page_config(page_title="MT5 Equity Comparison Tool", layout="wide")
-#
-# st.title("MT5 Account-wise Equity Comparison Report")
-#
-# st.write("Upload two MT5 summary reports (previous day and latest day). The tool will calculate account-wise equity difference.")
-#
-# prev_file = st.file_uploader("Upload Previous Day Summary", type=["xlsx"], key="prev")
-# latest_file = st.file_uploader("Upload Latest Day Summary", type=["xlsx"], key="latest")
-#
-# if prev_file and latest_file:
-#
-#     df_prev = pd.read_excel(prev_file)
-#     df_latest = pd.read_excel(latest_file)
-#
-#
-#
-#     df_prev.columns = df_prev.columns.str.strip()
-#     df_latest.columns = df_latest.columns.str.strip()
-#
-#     numeric_cols = ["Deposit", "Withdraw", "Cur. Equity"]
-#
-#     for col in numeric_cols:
-#         if col in df_prev.columns:
-#             df_prev[col] = pd.to_numeric(df_prev[col], errors="coerce").fillna(0)
-#         if col in df_latest.columns:
-#             df_latest[col] = pd.to_numeric(df_latest[col], errors="coerce").fillna(0)
-#
-#     df_latest["exact_opening_equity"] = (
-#         df_latest["Cur. Equity"] + df_latest["Withdraw"] - df_latest["Deposit"]
-#     )
-#
-#     merged = pd.merge(
-#         df_prev[["Login", "Cur. Equity"]],
-#         df_latest[["Login", "exact_opening_equity"]],
-#         on="Login",
-#         how="outer"
-#     )
-#
-#     merged = merged.fillna(0)
-#
-#     merged["Equity_Difference"] = merged["Cur. Equity"] - merged["exact_opening_equity"]
-#
-#     merged.rename(columns={
-#         "Cur. Equity": "Prev_Day_Cur_Equity"
-#     }, inplace=True)
-#
-#     st.subheader("Account-wise Equity Comparison")
-#     st.dataframe(merged, use_container_width=True)
-#
-#     csv = merged.to_csv(index=False).encode("utf-8")
-#
-#     st.download_button(
-#         label="Download Report as CSV",
-#         data=csv,
-#         file_name="equity_comparison_report.csv",
-#         mime="text/csv"
-#     )
-#
-# else:
-#     st.info("Please upload both summary files to generate the report.")
-
-
 import streamlit as st
 import pandas as pd
 
-st.set_page_config(page_title="MT5 Equity Comparison Tool", layout="wide")
+# st.set_page_config(page_title="MT5 Equity Comparison Tool", layout="wide")
 
-st.title("MT5 Account-wise Equity Comparison Report")
+st.title("Calculate BBook Profit")
 
 st.write("""
 Upload two MT5 Summary Reports.
@@ -247,4 +182,5 @@ if prev_file and latest_file:
     )
 
 else:
+
     st.info("Upload both MT5 Summary files to generate report.")
